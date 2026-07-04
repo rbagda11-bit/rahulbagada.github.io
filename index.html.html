@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul Bagada | Senior Pharma, IT, Aerospace & Engineering Recruiter</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy2: #112240;
+    --teal: #0d9488;
+    --teal-light: #14b8a6;
+    --gold: #c9a84c;
+    --cream: #f8f5f0;
+    --white: #ffffff;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 22, 40, 0.97);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(13,148,136,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--teal-light); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--teal-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(13,148,136,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.06) 0%, transparent 50%);
+  }
+  .hero-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    position: relative; z-index: 1;
+    width: 100%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(13,148,136,0.15);
+    border: 1px solid rgba(13,148,136,0.3);
+    color: var(--teal-light);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--teal-light); }
+  .hero-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    padding: 0.85rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--teal-light); color: var(--teal-light); }
+
+  /* HERO CARD */
+  .hero-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 2rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .hero-card-title {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .stat-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-bottom: 1.5rem;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 1rem;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--teal-light);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stat-label { color: rgba(255,255,255,0.5); font-size: 0.75rem; margin-top: 0.3rem; }
+  .client-logos {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .client-tag {
+    background: rgba(13,148,136,0.1);
+    border: 1px solid rgba(13,148,136,0.2);
+    color: var(--teal-light);
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--navy2);
+    padding: 1.2rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .trust-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    gap: 2.5rem; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+  }
+  .trust-item span { color: var(--gold); font-size: 1rem; }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block;
+    color: var(--teal);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--navy);
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 580px;
+  }
+
+  /* ABOUT */
+  .about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.6fr;
+    gap: 4rem; align-items: start;
+  }
+  .about-left { position: sticky; top: 6rem; }
+  .profile-card {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+  }
+  .profile-initials {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: white;
+    margin: 0 auto 1rem;
+  }
+  .profile-name {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+  }
+  .profile-title { color: var(--teal-light); font-size: 0.82rem; margin-bottom: 1.5rem; }
+  .profile-contact { display: flex; flex-direction: column; gap: 0.6rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-item:hover { color: var(--teal-light); }
+  .contact-icon { font-size: 0.9rem; }
+
+  .about-right {}
+  .about-intro {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 2rem;
+  }
+  .achievements {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-bottom: 2rem;
+  }
+  .achievement-card {
+    background: var(--cream);
+    border-left: 3px solid var(--teal);
+    padding: 1rem 1.2rem;
+    border-radius: 0 8px 8px 0;
+  }
+  .achievement-card h4 {
+    color: var(--navy);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .achievement-card p { color: var(--muted); font-size: 0.8rem; }
+  .tools-section { margin-top: 1.5rem; }
+  .tools-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .tools-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tool-tag {
+    background: var(--navy);
+    color: rgba(255,255,255,0.75);
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+  }
+
+  /* EXPERTISE */
+  .expertise { background: var(--cream); }
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .expertise-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.8rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .expertise-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .expertise-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .expertise-card:hover::before { transform: scaleX(1); }
+  .exp-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .exp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .exp-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin-bottom: 1rem; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .exp-tag {
+    background: rgba(13,148,136,0.08);
+    color: var(--teal);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+  }
+
+  /* EXPERIENCE */
+  .experience { background: var(--white); }
+  .timeline { margin-top: 3rem; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 140px; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: 134px; top: 6px;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 3px rgba(13,148,136,0.2);
+  }
+  .timeline-date {
+    text-align: right;
+    padding-right: 1.5rem;
+    padding-top: 0.1rem;
+  }
+  .timeline-date .year {
+    font-size: 0.78rem;
+    color: var(--teal);
+    font-weight: 500;
+    display: block;
+  }
+  .timeline-date .company {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+  .timeline-content {}
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+  }
+  .timeline-company {
+    color: var(--teal);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .timeline-desc {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+  }
+  .timeline-clients {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .client-chip {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    padding: 0.2rem 0.65rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+  }
+
+  /* SERVICES */
+  .services { background: var(--navy); }
+  .services .section-title { color: var(--white); }
+  .services .section-desc { color: rgba(255,255,255,0.5); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+  .service-card:hover {
+    background: rgba(13,148,136,0.08);
+    border-color: rgba(13,148,136,0.3);
+    transform: translateY(-3px);
+  }
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: rgba(13,148,136,0.25);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+  .service-title {
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .service-desc { color: rgba(255,255,255,0.45); font-size: 0.85rem; line-height: 1.6; margin-bottom: 1.2rem; }
+  .service-price {
+    color: var(--teal-light);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  /* CONTACT */
+  .contact { background: var(--cream); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start; margin-top: 3rem;
+  }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+  .contact-info p { color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-detail {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s;
+  }
+  .contact-detail:hover { border-color: var(--teal); color: var(--teal); }
+  .contact-detail-icon {
+    width: 40px; height: 40px;
+    background: rgba(13,148,136,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-detail-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.15rem; }
+  .contact-detail-value { font-size: 0.9rem; font-weight: 500; }
+
+  .contact-form {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+  }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.03em;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--teal); background: white; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: all 0.3s;
+  }
+  .form-submit:hover { background: var(--teal-light); transform: translateY(-1px); }
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    color: var(--teal);
+    font-size: 1rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .footer-tagline { color: rgba(255,255,255,0.35); font-size: 0.8rem; }
+  .footer-links {
+    display: flex; justify-content: center; gap: 2rem;
+    margin: 1.2rem 0;
+    list-style: none;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 0.78rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--teal-light); }
+  .footer-copy { color: rgba(255,255,255,0.2); font-size: 0.75rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-card { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-left { position: static; }
+    .expertise-grid { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .timeline::before { left: 0; }
+    .timeline-item { grid-template-columns: 1fr; padding-left: 1.5rem; }
+    .timeline-item::before { left: -6px; }
+    .timeline-date { text-align: left; padding: 0; }
+    .achievements { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .trust-inner { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Rahul <span>Bagada</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-badge">Available for Freelance Projects</div>
+      <h1>Senior US/UK<br><span>Specialist Recruiter</span></h1>
+      <p class="hero-sub">5+ years placing niche talent across Pharma, Clinical, Biotech, IT, Aerospace, Engineering, Manufacturing & Business domains for US & UK clients. Remote. Results-driven. No upfront cost.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Hire Me Now</a>
+        <a href="#experience" class="btn-outline">View Experience</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">Track Record</div>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">26</div>
+          <div class="stat-label">Interviews in 5 Months</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">US/UK</div>
+          <div class="stat-label">Markets Covered</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100+</div>
+          <div class="stat-label">Roles Filled</div>
+        </div>
+      </div>
+      <div class="hero-card-title" style="margin-top:0.5rem">Key Clients Served</div>
+      <div class="client-logos">
+        <span class="client-tag">GSK</span>
+        <span class="client-tag">AstraZeneca</span>
+        <span class="client-tag">Biogen</span>
+        <span class="client-tag">Abbott</span>
+        <span class="client-tag">Boeing</span>
+        <span class="client-tag">Airbus</span>
+        <span class="client-tag">BMS</span>
+        <span class="client-tag">UCB Pharma</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><span>★</span> Best Performer — EliteHire</div>
+    <div class="trust-item"><span>★</span> Upcoming Talent — ProKatchers</div>
+    <div class="trust-item"><span>★</span> New BAE Performer — QX Global</div>
+    <div class="trust-item"><span>★</span> Employee of the Month — VSG</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="profile-card">
+          <div class="profile-initials">RB</div>
+          <div class="profile-name">Rahul Bagada</div>
+          <div class="profile-title">Senior Recruiter · Pharma | IT | Aerospace | Engineering</div>
+          <div class="profile-contact">
+            <a href="mailto:rbagda88@gmail.com" class="contact-item">
+              <span class="contact-icon">✉</span> rbagda88@gmail.com
+            </a>
+            <a href="tel:+919586608250" class="contact-item">
+              <span class="contact-icon">☏</span> +91 9586608250
+            </a>
+            <span class="contact-item">
+              <span class="contact-icon">◎</span> India (US/UK Hours)
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="section-tag">About Me</div>
+        <h2 class="section-title">A Recruiter Who Delivers,<br>Not Just Sources</h2>
+        <p class="about-intro">I'm a results-driven Recruitment Consultant with proven expertise across Pharmaceutical, Clinical Research, Medical Devices, Engineering, and IT hiring in MSP/VMS and direct client environments. I specialize in US and UK markets, working night shift to align with your time zone — so you always have a responsive partner.</p>
+        <p class="about-intro" style="margin-top:-1rem">My track record includes filling hard-to-find roles like HEOR Directors, Clinical Trial Managers, Pharmacovigilance Directors, and Elasticsearch Engineers for clients like GSK, AstraZeneca, Biogen, and Abbott.</p>
+
+        <div class="achievements">
+          <div class="achievement-card">
+            <h4>🏆 Upcoming Talent Award</h4>
+            <p>ProKatchers — rapid growth & client impact</p>
+          </div>
+          <div class="achievement-card">
+            <h4>🏆 Best Performer</h4>
+            <p>EliteHire — delivery excellence</p>
+          </div>
+          <div class="achievement-card">
+            <h4>🏆 New BAE Performer</h4>
+            <p>QX Global — exceeded targets</p>
+          </div>
+          <div class="achievement-card">
+            <h4>🏆 Employee of the Month</h4>
+            <p>Multiple awards at VSG</p>
+          </div>
+        </div>
+
+        <div class="tools-section">
+          <div class="tools-label">Tools & Platforms</div>
+          <div class="tools-grid">
+            <span class="tool-tag">LinkedIn Recruiter</span>
+            <span class="tool-tag">Ceipal ATS</span>
+            <span class="tool-tag">JobDiva</span>
+            <span class="tool-tag">Dice</span>
+            <span class="tool-tag">Monster</span>
+            <span class="tool-tag">CareerBuilder</span>
+            <span class="tool-tag">Boolean Search</span>
+            <span class="tool-tag">Reed</span>
+            <span class="tool-tag">CV Library</span>
+            <span class="tool-tag">IQN / VMS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="expertise" id="expertise">
+  <div class="section-inner">
+    <div class="section-tag">What I Recruit For</div>
+    <h2 class="section-title">Deep Domain Expertise</h2>
+    <p class="section-desc">Specialized knowledge across 5 key life sciences sectors — not a generalist recruiter, but a true domain expert.</p>
+    <div class="expertise-grid">
+      <div class="expertise-card">
+        <div class="exp-icon">💊</div>
+        <div class="exp-title">Pharmaceutical</div>
+        <div class="exp-desc">Clinical Research, Regulatory Affairs, Drug Safety, QA, Pharmacovigilance, HEOR, R&D, and Medical Affairs roles.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">CRA</span><span class="exp-tag">CTM</span><span class="exp-tag">Regulatory</span><span class="exp-tag">QA</span><span class="exp-tag">PV</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-icon">🔬</div>
+        <div class="exp-title">Biotechnology</div>
+        <div class="exp-desc">Scientists, Biopharm/Bioprocess Engineers, Lab Technicians, GMP/GLP/GCP specialists for biotech organizations.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Scientists</span><span class="exp-tag">Bioprocess</span><span class="exp-tag">GMP</span><span class="exp-tag">GLP</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-icon">🩺</div>
+        <div class="exp-title">Medical Devices</div>
+        <div class="exp-desc">Quality Engineers, Regulatory Affairs, R&D Engineers, Clinical Specialists, and Manufacturing roles for FDA-regulated environments.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">QE</span><span class="exp-tag">R&D</span><span class="exp-tag">FDA</span><span class="exp-tag">ISO</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-icon">💻</div>
+        <div class="exp-title">Information Technology</div>
+        <div class="exp-desc">Software Engineers, Data Engineers, Platform Engineers, Elasticsearch Engineers, DevOps, Cloud, and Project Managers within pharma and enterprise tech teams.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Data Eng</span><span class="exp-tag">DevOps</span><span class="exp-tag">Cloud</span><span class="exp-tag">Platform</span><span class="exp-tag">PM</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-icon">✈️</div>
+        <div class="exp-title">Aerospace</div>
+        <div class="exp-desc">Aerospace Engineers, Systems Engineers, Design Engineers, Manufacturing Technicians, and Quality Assurance specialists for defense and aviation leaders.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Systems Eng</span><span class="exp-tag">Design</span><span class="exp-tag">Boeing</span><span class="exp-tag">Airbus</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-icon">⚙️</div>
+        <div class="exp-title">Engineering</div>
+        <div class="exp-desc">Mechanical, Electrical, Chemical, and Process Engineers for industrial, energy, and advanced manufacturing environments across the US and UK.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Mechanical</span><span class="exp-tag">Electrical</span><span class="exp-tag">Chemical</span><span class="exp-tag">Process</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-icon">🏭</div>
+        <div class="exp-title">Manufacturing & CDMO</div>
+        <div class="exp-desc">Production Specialists, Lab Techs, QA Managers, and Plant Managers for pharma manufacturing, CDMO, and cell & gene therapy facilities.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">CDMO</span><span class="exp-tag">Cell Therapy</span><span class="exp-tag">Gene Therapy</span><span class="exp-tag">Production</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-icon">⚗️</div>
+        <div class="exp-title">CRO / Clinical Trials</div>
+        <div class="exp-desc">CRAs, Data Managers, Biostatisticians, Project Managers, and Clinical Operations professionals for contract research organizations.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">CRA</span><span class="exp-tag">ClinOps</span><span class="exp-tag">Data Mgmt</span><span class="exp-tag">Biostatistics</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-icon">💼</div>
+        <div class="exp-title">Business & Finance</div>
+        <div class="exp-desc">Business Analysts, Finance Managers, Project Managers, HR Business Partners, and Operations professionals for corporate and enterprise clients.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Business Analyst</span><span class="exp-tag">Finance</span><span class="exp-tag">Operations</span><span class="exp-tag">HRBP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-inner">
+    <div class="section-tag">Career History</div>
+    <h2 class="section-title">5+ Years of Proven Delivery</h2>
+    <p class="section-desc">A consistent track record of results across top US staffing firms, serving Fortune 500 pharma clients.</p>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <span class="year">Jan 2025 – Present</span>
+          <div class="company">Current Role</div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-role">Senior US Recruiter</div>
+          <div class="timeline-company">ProKatchers</div>
+          <div class="timeline-desc">Leading full-cycle Pharma, Clinical & IT recruitment. Achieved 26 interviews for pharma clients since January 2026 — highest in the team. Acting as primary point of contact for the GSK account, mentoring junior recruiters, and managing stakeholder communication.</div>
+          <div class="timeline-clients">
+            <span class="client-chip">GSK</span><span class="client-chip">AstraZeneca</span><span class="client-chip">UCB Pharma</span><span class="client-chip">Astellas</span><span class="client-chip">Biogen</span><span class="client-chip">Abbott</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <span class="year">May–Nov 2024</span>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-role">Senior US Recruiter</div>
+          <div class="timeline-company">Futran Tech Solutions</div>
+          <div class="timeline-desc">End-to-end recruitment for Pharma, Clinical, Non-IT, and Engineering roles. Worked with implementation partners LTTS, Wipro, and Accenture supporting end clients across multiple domains.</div>
+          <div class="timeline-clients">
+            <span class="client-chip">Abbott</span><span class="client-chip">Caterpillar</span><span class="client-chip">Microsoft</span><span class="client-chip">Ford</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <span class="year">Sep 2023–May 2024</span>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-role">Senior US Recruiter</div>
+          <div class="timeline-company">EliteHire Staffing</div>
+          <div class="timeline-desc">Built recruitment processes from scratch in a fast-paced startup. Led and mentored 3 trainee recruiters. Recognized as Best Performer for delivery excellence.</div>
+          <div class="timeline-clients">
+            <span class="client-chip">BMS</span><span class="client-chip">Intuitive Surgical</span><span class="client-chip">P&G</span><span class="client-chip">Boeing</span><span class="client-chip">JPMC</span><span class="client-chip">Morgan Stanley</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <span class="year">Feb–Aug 2023</span>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-role">Recruitment Consultant</div>
+          <div class="timeline-company">QX Global</div>
+          <div class="timeline-desc">Delivered 15 successful hires across US and UK operations — highest biller at QX Global. Managed UK clients including GSK UK, Airbus, and CBRE.</div>
+          <div class="timeline-clients">
+            <span class="client-chip">GSK UK</span><span class="client-chip">Airbus</span><span class="client-chip">CBRE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <span class="year">Aug 2021–Feb 2023</span>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-role">Recruitment Consultant</div>
+          <div class="timeline-company">Veterans Sourcing Group (VSG)</div>
+          <div class="timeline-desc">Full-cycle US recruitment across Pharma, IT, Non-IT, Engineering. Multiple Employee of the Month awards. Mentored 3 recruiters and maintained high submission-to-interview ratios.</div>
+          <div class="timeline-clients">
+            <span class="client-chip">Highmark</span><span class="client-chip">Boeing</span><span class="client-chip">UBS</span><span class="client-chip">BMS</span><span class="client-chip">Exelon</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-tag" style="color:var(--teal-light)">What I Offer</div>
+    <h2 class="section-title">Flexible Recruitment Services</h2>
+    <p class="section-desc">Tailored engagement models to fit your hiring needs and budget — whether you need one role filled or ongoing talent support.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-title">Full-Cycle Recruitment</div>
+        <div class="service-desc">End-to-end hiring from requirement analysis, sourcing, screening, interview coordination to offer management. One role or many.</div>
+        <div class="service-price">Per-placement basis · No upfront cost</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-title">Candidate Sourcing</div>
+        <div class="service-desc">Targeted sourcing of 10–20 pre-screened, qualified candidates using LinkedIn, Dice, Monster, CareerBuilder and Boolean search.</div>
+        <div class="service-price">Fixed price per batch</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-title">RPO / Contract Support</div>
+        <div class="service-desc">Embedded recruiter support for growing teams. I join as an extension of your TA team on a contract basis for 1–12 months.</div>
+        <div class="service-price">Hourly or monthly retainer</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-title">Talent Mapping</div>
+        <div class="service-desc">Build a custom talent pipeline for future hiring. Identify and engage passive candidates before you need them.</div>
+        <div class="service-price">Project-based pricing</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <div class="service-title">Interview Coordination</div>
+        <div class="service-desc">Full interview scheduling, candidate management, feedback collection and offer negotiation — so you focus on the decision.</div>
+        <div class="service-price">Add-on to any engagement</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <div class="service-title">Recruiter Training</div>
+        <div class="service-desc">Train your junior recruiters on pharma sourcing, Boolean search, pre-screening, ATS usage and US/UK hiring compliance.</div>
+        <div class="service-price">Per session or programme</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Let's Fill Your Next Role</h2>
+    <p class="section-desc">Tell me about your open position and I'll get back to you within 24 hours with a plan.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Ready to work together?</h3>
+        <p>Whether you need one niche pharma hire or ongoing recruitment support, I'm available for US and UK clients on a fully remote basis. I work US/UK hours from India — so your project gets full-time attention at a fraction of in-house cost.</p>
+        <div class="contact-details">
+          <a href="mailto:rbagda88@gmail.com" class="contact-detail">
+            <div class="contact-detail-icon">✉</div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value">rbagda88@gmail.com</div>
+            </div>
+          </a>
+          <a href="tel:+919586608250" class="contact-detail">
+            <div class="contact-detail-icon">☏</div>
+            <div>
+              <div class="contact-detail-label">Phone / WhatsApp</div>
+              <div class="contact-detail-value">+91 9586608250</div>
+            </div>
+          </a>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">◎</div>
+            <div>
+              <div class="contact-detail-label">Availability</div>
+              <div class="contact-detail-value">EST / PST / GMT hours · Remote</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">⚡</div>
+            <div>
+              <div class="contact-detail-label">Response Time</div>
+              <div class="contact-detail-value">Within 24 hours guaranteed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Send Me a Message</h3>
+        <div id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" placeholder="John Smith" id="fname">
+            </div>
+            <div class="form-group">
+              <label>Company *</label>
+              <input type="text" placeholder="Pharma Inc." id="fcompany">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" placeholder="john@company.com" id="femail">
+          </div>
+          <div class="form-group">
+            <label>Role You're Hiring For</label>
+            <input type="text" placeholder="e.g. Clinical Trial Manager" id="frole">
+          </div>
+          <div class="form-group">
+            <label>Sector</label>
+            <select id="fsector">
+              <option value="">Select sector...</option>
+              <option>Pharmaceutical</option>
+              <option>Biotechnology</option>
+              <option>Clinical Research / CRO</option>
+              <option>Medical Devices</option>
+              <option>Information Technology (IT)</option>
+              <option>Aerospace & Defense</option>
+              <option>Engineering</option>
+              <option>Manufacturing / CDMO</option>
+              <option>Business & Finance</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell me about your hiring needs..." id="fmessage"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Send Message →</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          ✅ Thank you! I'll get back to you within 24 hours.<br>
+          <small style="color:var(--muted);margin-top:0.5rem;display:block">Please also email directly at rbagda88@gmail.com</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/919586608250?text=Hi%20Rahul%2C%20I%20found%20your%20website%20and%20I%27m%20interested%20in%20your%20recruitment%20services." target="_blank" style="
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  background: #25D366; color: white;
+  width: 58px; height: 58px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+  transition: transform 0.3s;
+" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  💬
+</a>
+
+<footer>
+  <div class="footer-name">Rahul Bagada</div>
+  <div class="footer-tagline">Senior Pharma & Clinical Recruiter · US & UK Markets · Remote</div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Rahul Bagada. All rights reserved.</div>
+</footer>
+
+<script>
+function submitForm() {
+  const name = document.getElementById('fname').value;
+  const email = document.getElementById('femail').value;
+  const company = document.getElementById('fcompany').value;
+  if (!name || !email || !company) {
+    alert('Please fill in your name, email, and company.');
+    return;
+  }
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+// Smooth scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.expertise-card, .service-card, .timeline-item, .achievement-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
